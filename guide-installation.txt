@@ -1,0 +1,237 @@
+# GUIDE D'INSTALLATION REUSSIRCIVIQUE.FR
+# Guide complet pas à pas pour WordPress (zéro technique requis)
+# ================================================================
+
+## ÉTAPE 1 — RÉSERVER LE DOMAINE ET L'HÉBERGEMENT (30 min)
+
+### 1.1 Réserver le domaine
+1. Aller sur : https://www.gandi.net ou https://www.ovhcloud.com/fr/
+2. Taper "reussircivique.fr" dans la barre de recherche
+3. Ajouter au panier et payer (~10€/an)
+4. Vous recevrez un email de confirmation
+
+### 1.2 Souscrire un hébergement
+RECOMMANDÉ : Hostinger (le plus simple pour débutants)
+→ https://www.hostinger.fr
+→ Choisir l'offre "Premium" (~3-5€/mois)
+
+Ou o2switch (hébergeur français, support en français)
+→ https://www.o2switch.fr
+→ Offre unique illimitée (~7€/mois)
+
+### 1.3 Connecter le domaine à l'hébergeur
+Votre hébergeur vous donnera des instructions pour pointer votre domaine.
+En général : changer les "serveurs DNS" chez Gandi/OVH vers ceux de l'hébergeur.
+Délai : 2 à 24h pour la propagation.
+
+---
+
+## ÉTAPE 2 — INSTALLER WORDPRESS (15 min)
+
+### Via Hostinger :
+1. Accéder au panneau de contrôle hPanel
+2. Cliquer sur "Auto-installer" ou "WordPress"
+3. Sélectionner votre domaine (reussircivique.fr)
+4. Choisir un mot de passe administrateur (notez-le !)
+5. Cliquer "Installer"
+→ WordPress est installé en 2 minutes
+
+### Accéder à votre site WordPress :
+URL admin : https://reussircivique.fr/wp-admin
+Identifiant : celui que vous avez choisi
+Mot de passe : celui que vous avez choisi
+
+---
+
+## ÉTAPE 3 — INSTALLER LE THÈME KADENCE (10 min)
+
+1. Dans WordPress > Apparence > Thèmes > Ajouter
+2. Rechercher "Kadence"
+3. Cliquer "Installer" puis "Activer"
+4. Un assistant de configuration apparaît → choisir un style épuré/minimaliste
+5. Couleur principale : #2E7D32 (vert)
+6. Police : Segoe UI ou Inter
+
+---
+
+## ÉTAPE 4 — INSTALLER LES PLUGINS ESSENTIELS (20 min)
+
+Aller dans WordPress > Extensions > Ajouter une extension
+
+### Plugins GRATUITS à installer :
+| Plugin | Utilité | Comment l'installer |
+|--------|---------|---------------------|
+| Rank Math SEO | Optimisation SEO | Rechercher "Rank Math" → Installer → Activer |
+| Quiz And Survey Master | Créer les QCM | Rechercher "Quiz And Survey Master" → Installer → Activer |
+| WP Super Cache | Vitesse du site | Rechercher "WP Super Cache" → Installer → Activer |
+| Wordfence Security | Sécurité | Rechercher "Wordfence" → Installer → Activer |
+| UpdraftPlus | Sauvegardes | Rechercher "UpdraftPlus" → Installer → Activer |
+| WooCommerce | Paiements (plus tard) | Rechercher "WooCommerce" → Installer → Activer |
+
+---
+
+## ÉTAPE 5 — AJOUTER LE CSS PERSONNALISÉ (5 min)
+
+1. WordPress > Apparence > Personnaliser
+2. Dans le menu gauche → "CSS additionnel"
+3. Ouvrir le fichier "style-personnalise.css" de ce pack
+4. Copier TOUT le contenu
+5. Coller dans la zone CSS additionnel
+6. Cliquer "Publier"
+
+---
+
+## ÉTAPE 6 — CRÉER LES PAGES (60 min)
+
+### 6.1 Page d'accueil
+1. WordPress > Pages > Ajouter
+2. Titre : "Accueil"
+3. Cliquer sur les 3 points (...) en haut à droite > "Éditeur de code"
+4. Ouvrir "page-accueil.html" de ce pack
+5. Copier tout le contenu (sans les commentaires <!-- ... -->)
+6. Coller dans l'éditeur
+7. Publier
+
+### 6.2 Définir la page d'accueil
+1. WordPress > Réglages > Lecture
+2. "Une page statique" > Sélectionner "Accueil"
+3. Enregistrer
+
+### 6.3 Page Simulation
+1. WordPress > Pages > Ajouter
+2. Titre : "Simulation examen civique 2026"
+3. Permalien (slug) : "simulation"
+4. Coller le contenu de "page-simulation.html"
+5. Publier
+
+### 6.4 Page Guide
+1. WordPress > Pages > Ajouter
+2. Titre : "Guide de l'examen civique 2026"
+3. Permalien (slug) : "guide"
+4. Coller le contenu de "page-guide.html"
+5. Publier
+
+### 6.5 Page FAQ
+1. WordPress > Pages > Ajouter
+2. Titre : "FAQ — Questions fréquentes"
+3. Permalien (slug) : "faq"
+4. Coller le contenu de "page-faq.html"
+5. Dans Rank Math (panneau droite) > Schema > Sélectionner "FAQ"
+6. Publier
+
+---
+
+## ÉTAPE 7 — CONFIGURER RANK MATH SEO (20 min)
+
+### 7.1 Configuration générale
+1. Rank Math > Tableau de bord > Assistant d'installation
+2. Connecter à votre compte Google Search Console (optionnel mais recommandé)
+3. Activer le sitemap XML
+
+### 7.2 Réglages de chaque page
+Pour chaque page, dans l'éditeur WordPress, le panneau Rank Math à droite :
+
+**Page Accueil :**
+- Focus Keyword : examen civique 2026
+- SEO Title : Simulation Examen Civique 2026 Gratuit | Réussir Civique
+- Meta Description : Préparez l'examen civique 2026 gratuitement. Simulation en conditions réelles, 40 questions, 45 min. Sans inscription. CSP, carte de résident, naturalisation.
+
+**Page Simulation :**
+- Focus Keyword : simulation examen civique
+- SEO Title : Simulation Examen Civique 2026 en Conditions Réelles | Réussir Civique
+- Meta Description : Simulez l'examen civique 2026 en conditions réelles. 40 questions, 45 min, chronomètre, corrections. Gratuit et sans inscription. Niveaux CSP, CR, Naturalisation.
+
+**Page Guide :**
+- Focus Keyword : guide examen civique 2026
+- SEO Title : Guide Examen Civique 2026 : Tout Savoir pour Réussir | Réussir Civique
+- Meta Description : Guide complet de l'examen civique 2026 : format, programme, inscription, coût, préparation. Mis à jour décret 2025-647.
+
+**Page FAQ :**
+- Focus Keyword : questions examen civique 2026
+- SEO Title : FAQ Examen Civique 2026 : Toutes les Réponses | Réussir Civique
+- Meta Description : Réponses à toutes vos questions sur l'examen civique 2026 : éligibilité, score, inscription, coût, échec.
+- Schema Type : FAQ Page
+
+---
+
+## ÉTAPE 8 — CRÉER LE PREMIER QUIZ QCM (60 min)
+
+### Via Quiz And Survey Master :
+1. QSM > Créer un quiz
+2. Nom : "Simulation naturalisation — 40 questions officielles"
+3. Options :
+   - Mode : "Examen" (questions linéaires, pas de retour arrière)
+   - Durée : 2700 secondes (= 45 minutes)
+   - Afficher le score final : OUI
+   - Score minimum pour réussir : 80 (%)
+4. Ajouter les questions (voir le fichier questions-qcm.txt)
+5. Page de résultats :
+   - Si score ≥ 80% : "Félicitations ! Vous avez réussi avec [score]/40."
+   - Si score < 80% : "Votre score est de [score]/40. Il vous faut 32/40 pour réussir. Réessayez !"
+6. Publier le quiz
+7. Ajouter le shortcode [qsm quiz="1"] sur la page /simulation/naturalisation/
+
+---
+
+## ÉTAPE 9 — SOUMETTRE À GOOGLE SEARCH CONSOLE (10 min)
+
+1. Aller sur : https://search.google.com/search-console
+2. Se connecter avec votre compte Google
+3. Ajouter une propriété > URL : https://reussircivique.fr
+4. Vérifier la propriété (méthode recommandée : balise HTML via Rank Math)
+5. Soumettre le sitemap : https://reussircivique.fr/sitemap_index.xml
+→ Google commencera à indexer votre site sous 1 à 7 jours
+
+---
+
+## ÉTAPE 10 — LANCER GOOGLE ADS (optionnel, si budget disponible)
+
+1. Aller sur : https://ads.google.com
+2. Créer un compte avec votre email Google
+3. Créer une première campagne :
+   - Type : "Réseau de recherche"
+   - Objectif : "Trafic vers le site web"
+   - Lieu : France
+   - Langue : Français
+   - Budget : 3-5€/jour (soit ~100€/mois)
+4. Mots-clés à cibler :
+   - "examen civique 2026"
+   - "simulation examen civique"
+   - "test civique gratuit"
+   - "examen civique naturalisation"
+   - "comment réussir examen civique"
+5. Annonce (exemple) :
+   - Titre 1 : Examen Civique Gratuit 2026
+   - Titre 2 : Simulation en Conditions Réelles
+   - Titre 3 : Sans Inscription | 40 Questions
+   - Description : Préparez l'examen civique avec nos simulations officielles. 40 questions, 45 min, corrections détaillées. Gratuit et sans inscription.
+   - URL finale : https://reussircivique.fr/simulation/
+
+---
+
+## RÉSUMÉ DES FICHIERS DE CE PACK
+
+| Fichier | Utilisation |
+|---------|-------------|
+| page-accueil.html | Contenu page d'accueil WordPress |
+| page-simulation.html | Contenu page /simulation/ |
+| page-guide.html | Contenu page /guide/ |
+| page-faq.html | Contenu page /faq/ |
+| style-personnalise.css | CSS à coller dans Personnaliser |
+| guide-installation.txt | Ce guide (vous êtes ici) |
+
+---
+
+## CONTACTS ET RESSOURCES UTILES
+
+- Documentation WordPress FR : https://fr.wordpress.org/support/
+- Documentation Rank Math : https://rankmath.com/kb/
+- Documentation Quiz And Survey Master : https://quizandsurveymaster.com/docs/
+- Google Search Console : https://search.google.com/search-console
+- Google Analytics : https://analytics.google.com
+- PageSpeed Insights (tester la vitesse) : https://pagespeed.web.dev
+
+## BESOIN D'AIDE ?
+
+Si vous bloquez sur une étape, retournez dans Claude et décrivez exactement où vous êtes bloqué.
+Claude peut vous guider pas à pas pour chaque étape technique.
