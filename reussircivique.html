@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réussir Civique — Simulation officielle naturalisation & séjour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marianne:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a3a6b;
+    --blue-mid: #2455a4;
+    --blue-light: #e8f0fb;
+    --red: #c1272d;
+    --red-light: #fdf0f0;
+    --green: #1a7a4a;
+    --green-light: #eaf5ef;
+    --amber: #c8860a;
+    --amber-light: #fdf6e3;
+    --gray-bg: #f5f4f2;
+    --gray-border: #e0ddd8;
+    --gray-text: #6b6860;
+    --text: #1a1a18;
+    --white: #ffffff;
+    --radius: 50px;
+    --radius-card: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Marianne', 'Segoe UI', sans-serif;
+    background: var(--gray-bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-flag {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .logo-flag span {
+    display: block;
+    width: 6px;
+    height: 20px;
+    border-radius: 2px;
+  }
+
+  .logo-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-name em {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  .header-badge {
+    font-size: 11px;
+    background: var(--blue-light);
+    color: var(--blue-mid);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* HOME */
+  .home-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+
+  .home-hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .home-eyebrow {
+    font-size: 12px;
+    color: var(--gray-text);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .home-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--blue);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .home-sub {
+    font-size: 15px;
+    color: var(--gray-text);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .stat-box {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-card);
+    padding: 1.1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--blue);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 2px;
+  }
+
+  .sources-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .src-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+
+  .src-pill.ia { background: #eeedf8; color: #3730a3; border-color: #c7d2fe; }
+  .src-pill.static { background: var(--green-light); color: var(--green); border-color: #a7f3d0; }
+
+  .src-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .src-pill.ia .src-dot { background: #6366f1; }
+  .src-pill.static .src-dot { background: var(--green); }
+
+  .btn-start {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.2px;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn-start:hover { background: #122e58; transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 2.5rem;
+  }
+
+  .theme-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .theme-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .theme-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .theme-count { font-size: 11px; color: var(--gray-text); margin-top: 2px; }
+
+  /* LOADING */
+  .loading-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--gray-border);
+    border-top-color: var(--blue-mid);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .loading-sub { font-size: 13px; color: var(--gray-text); }
+
+  /* EXAM */
+  .exam-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  .exam-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .exam-title { font-size: 13px; font-weight: 500; color: var(--gray-text); }
+
+  .exam-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .timer-badge {
+    font-size: 13px;
+    color: var(--gray-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .q-badge {
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 1px solid #f0d090;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.75rem;
+  }
+
+  .prog-seg {
+    height: 5px;
+    border-radius: 4px;
+    flex: 1;
+    background: var(--gray-border);
+    transition: background 0.3s;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .q-source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .q-source-badge.static { background: var(--green-light); color: var(--green); }
+  .q-source-badge.ia { background: #eeedf8; color: #3730a3; }
+
+  .q-theme-label {
+    font-size: 12px;
+    color: var(--gray-text);
+    margin-bottom: 8px;
+  }
+
+  .q-accent {
+    border-left: 3px solid var(--blue-mid);
+    padding-left: 14px;
+  }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.45;
+  }
+
+  /* OPTIONS */
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    margin-bottom: 10px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    width: 100%;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt:hover:not(.locked) {
+    border-color: var(--blue-mid);
+    background: var(--blue-light);
+  }
+
+  .opt.selected {
+    border: 2px solid var(--blue-mid);
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .opt.correct {
+    border: 2px solid var(--green);
+    background: var(--green-light);
+    color: var(--green);
+  }
+
+  .opt.wrong {
+    border: 2px solid var(--red);
+    background: var(--red-light);
+    color: var(--red);
+  }
+
+  .opt.locked { cursor: default; }
+
+  .radio {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt.selected .radio {
+    border-color: var(--blue-mid);
+    background: var(--blue-mid);
+  }
+
+  .opt.selected .radio::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .opt.correct .radio {
+    border-color: var(--green);
+    background: var(--green);
+  }
+
+  .opt.correct .radio::after {
+    content: '✓';
+    font-size: 12px;
+    color: white;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .opt.wrong .radio {
+    border-color: var(--red);
+    background: var(--red);
+  }
+
+  .opt.wrong .radio::after {
+    content: '✕';
+    font-size: 11px;
+    color: white;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* EXPLANATION */
+  .explanation {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue-mid);
+    font-size: 13px;
+    color: var(--blue);
+    line-height: 1.6;
+  }
+
+  /* NAV BUTTONS */
+  .exam-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+  }
+
+  .btn-prev {
+    background: transparent;
+    border: 1.5px solid var(--gray-border);
+    color: var(--gray-text);
+    padding: 11px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 500;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .btn-prev:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+
+  .scroll-hint {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gray-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gray-text);
+    font-size: 16px;
+    transition: border-color 0.15s;
+  }
+
+  .scroll-hint:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+
+  .btn-next {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.2px;
+  }
+
+  .btn-next:hover { background: #122e58; transform: translateY(-1px); }
+  .btn-next:active { transform: translateY(0); }
+  .btn-next:disabled { background: var(--gray-border); color: var(--gray-text); cursor: not-allowed; transform: none; }
+
+  /* RESULTS */
+  .results-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .results-hero {
+    text-align: center;
+    padding: 2rem;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-card);
+    margin-bottom: 1.25rem;
+  }
+
+  .score-pct {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .score-pct.pass { color: var(--green); }
+  .score-pct.fail { color: var(--red); }
+
+  .score-verdict {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .score-verdict.pass { color: var(--green); }
+  .score-verdict.fail { color: var(--red); }
+
+  .results-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .rstat {
+    background: var(--gray-bg);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .rstat-num { font-size: 20px; font-weight: 700; }
+  .rstat-label { font-size: 11px; color: var(--gray-text); margin-top: 2px; }
+  .rstat.ok .rstat-num { color: var(--green); }
+  .rstat.ko .rstat-num { color: var(--red); }
+  .rstat.time .rstat-num { color: var(--blue); }
+
+  .correction-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    margin-top: 1.5rem;
+  }
+
+  .corr-item {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    border-left: 4px solid transparent;
+  }
+
+  .corr-item.ok { background: var(--green-light); border-color: var(--green); }
+  .corr-item.ko { background: var(--red-light); border-color: var(--red); }
+
+  .corr-q { font-weight: 700; margin-bottom: 4px; }
+  .corr-item.ok .corr-q { color: var(--green); }
+  .corr-item.ko .corr-q { color: var(--red); }
+
+  .corr-wrong { color: var(--red); margin-bottom: 2px; }
+  .corr-right { font-weight: 500; margin-bottom: 4px; }
+  .corr-item.ok .corr-right { color: var(--green); }
+  .corr-item.ko .corr-right { color: #1a5c38; }
+  .corr-expl { font-size: 12px; color: var(--gray-text); }
+
+  .results-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 11px;
+    color: var(--gray-text);
+    border-top: 1px solid var(--gray-border);
+    margin-top: 3rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 520px) {
+    .home-title { font-size: 26px; }
+    .themes-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .exam-wrap { padding: 1rem; }
+    .q-text { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo" onclick="goHome()">
+    <div class="logo-flag">
+      <span style="background:#002395;"></span>
+      <span style="background:#ededed;"></span>
+      <span style="background:#ED2939;"></span>
+    </div>
+    <span class="logo-name">réussir<em>civique</em>.fr</span>
+  </a>
+  <span class="header-badge">Simulation officielle</span>
+</header>
+
+<!-- SCREEN HOME -->
+<div id="screen-home" class="screen active">
+  <div class="home-wrap">
+    <div class="home-hero">
+      <div class="home-eyebrow">Test de connaissance — République française</div>
+      <h1 class="home-title">Préparez votre examen civique</h1>
+      <p class="home-sub">Simulation complète pour la naturalisation et la carte de séjour (OFII). Questions issues de la banque officielle et générées par IA pour une pratique illimitée.</p>
+
+      <div class="sources-row">
+        <span class="src-pill static"><span class="src-dot"></span>Banque officielle OFII</span>
+        <span class="src-pill ia"><span class="src-dot"></span>Questions IA aléatoires</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num">20</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">15 min</span>
+          <span class="stat-label">Durée</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">70 %</span>
+          <span class="stat-label">Seuil requis</span>
+        </div>
+      </div>
+
+      <button class="btn-start" onclick="startExam()">Commencer la simulation →</button>
+    </div>
+
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-icon" style="background:#e8f0fb;">🏛️</div>
+        <div>
+          <div class="theme-name">Institutions</div>
+          <div class="theme-count">Président, Parlement, gouvernement</div>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-icon" style="background:#eaf5ef;">⚖️</div>
+        <div>
+          <div class="theme-name">Valeurs républicaines</div>
+          <div class="theme-count">Laïcité, devise, droits fondamentaux</div>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-icon" style="background:#fdf6e3;">📜</div>
+        <div>
+          <div class="theme-name">Histoire de France</div>
+          <div class="theme-count">Révolution, Républiques, dates clés</div>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-icon" style="background:#fdf0f0;">🗺️</div>
+        <div>
+          <div class="theme-name">Géographie & société</div>
+          <div class="theme-count">Régions, capitales, organisation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN LOADING -->
+<div id="screen-loading" class="screen">
+  <div class="loading-wrap">
+    <div class="spinner"></div>
+    <div class="loading-title">Génération des questions en cours…</div>
+    <div class="loading-sub">Mélange banque officielle + questions IA personnalisées</div>
+  </div>
+</div>
+
+<!-- SCREEN EXAM -->
+<div id="screen-exam" class="screen">
+  <div class="exam-wrap">
+    <div class="exam-topbar">
+      <span class="exam-title">Simulation — Naturalisation & séjour</span>
+      <div class="exam-meta">
+        <span class="timer-badge" id="timer">15:00</span>
+        <span class="q-badge" id="q-badge">1 / 20</span>
+      </div>
+    </div>
+
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <div class="q-card">
+      <div id="q-source" class="q-source-badge static">Banque officielle</div>
+      <div id="q-theme" class="q-theme-label"></div>
+      <div class="q-accent">
+        <div id="q-text" class="q-text"></div>
+      </div>
+      <div id="explanation" class="explanation"></div>
+    </div>
+
+    <div id="options-container"></div>
+
+    <div class="exam-nav">
+      <button class="btn-prev" id="btn-prev" onclick="prevQ()">← Précédent</button>
+      <div class="scroll-hint" onclick="window.scrollTo({top:0,behavior:'smooth'})">↓</div>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>Suivant →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="results-wrap">
+    <div class="results-hero">
+      <div id="score-pct" class="score-pct"></div>
+      <div id="score-verdict" class="score-verdict"></div>
+      <div class="results-stats">
+        <div class="rstat ok"><div class="rstat-num" id="r-correct"></div><div class="rstat-label">Correctes</div></div>
+        <div class="rstat ko"><div class="rstat-num" id="r-wrong"></div><div class="rstat-label">Incorrectes</div></div>
+        <div class="rstat time"><div class="rstat-num" id="r-time"></div><div class="rstat-label">Temps</div></div>
+      </div>
+    </div>
+
+    <div class="correction-title">Correction détaillée</div>
+    <div id="correction-list"></div>
+
+    <div class="results-actions">
+      <button class="btn-start" onclick="startExam()" style="max-width:260px;">Nouvelle simulation →</button>
+      <button class="btn-prev" onclick="goHome()">Retour à l'accueil</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  réussircivique.fr — Outil de préparation non officiel. Questions inspirées du référentiel OFII.<br>
+  Propulsé par l'IA Claude (Anthropic) · <a href="https://www.ofii.fr" style="color:inherit;">ofii.fr</a>
+</footer>
+
+<script>
+const ANTHROPIC_API_KEY = "VOTRE_CLE_API_ICI";
+
+const STATIC_QUESTIONS = [
+  {theme:"Institutions",text:"Qui est le chef de l'État en France ?",opts:["Le Premier ministre","Le Président de la République","Le Président du Sénat","Le Président de l'Assemblée nationale"],answer:1,expl:"Le Président de la République est le chef de l'État, élu au suffrage universel direct pour un mandat de 5 ans.",src:"static"},
+  {theme:"Institutions",text:"Qui nomme le Premier ministre selon la Constitution de 1958 ?",opts:["L'Assemblée nationale","Le Sénat","Le Président de la République","Le Conseil d'État"],answer:2,expl:"L'article 8 de la Constitution dispose que le Président de la République nomme le Premier ministre.",src:"static"},
+  {theme:"Institutions",text:"Combien de chambres compose le Parlement français ?",opts:["1","2","3","4"],answer:1,expl:"Le Parlement est bicaméral : l'Assemblée nationale (577 députés) et le Sénat (348 sénateurs).",src:"static"},
+  {theme:"Institutions",text:"Quel est le rôle du Conseil constitutionnel ?",opts:["Juger les crimes graves","Contrôler la conformité des lois à la Constitution","Nommer les ministres","Gérer la politique étrangère"],answer:1,expl:"Le Conseil constitutionnel veille à la constitutionnalité des lois. Il est composé de 9 membres nommés pour 9 ans.",src:"static"},
+  {theme:"Institutions",text:"Pour combien d'années les députés sont-ils élus ?",opts:["3 ans","4 ans","5 ans","6 ans"],answer:2,expl:"Les députés de l'Assemblée nationale sont élus pour 5 ans au suffrage universel direct.",src:"static"},
+  {theme:"Valeurs républicaines",text:"Quelle est la devise de la République française ?",opts:["Honneur, Patrie, Valeur","Liberté, Égalité, Fraternité","Unité, Force, Démocratie","Justice, Paix, Progrès"],answer:1,expl:"'Liberté, Égalité, Fraternité' est la devise nationale inscrite dans la Constitution et affichée sur tous les bâtiments officiels.",src:"static"},
+  {theme:"Valeurs républicaines",text:"Qu'est-ce que la laïcité en France ?",opts:["La religion catholique est religion d'État","L'État ne reconnaît et ne salarie aucun culte","Chaque région choisit sa religion officielle","La religion est enseignée à l'école publique"],answer:1,expl:"La laïcité, principe fondamental depuis 1905, signifie que l'État est neutre vis-à-vis de toutes les religions et garantit la liberté de conscience.",src:"static"},
+  {theme:"Valeurs républicaines",text:"Que signifie le principe d'égalité dans la République ?",opts:["Tous les citoyens ont les mêmes revenus","Tous les citoyens sont égaux devant la loi","Les hommes et femmes ont des droits différents","Seuls les citoyens nés en France ont les mêmes droits"],answer:1,expl:"L'article 1er de la Constitution dispose que la République assure l'égalité devant la loi de tous les citoyens, sans distinction d'origine, de race ou de religion.",src:"static"},
+  {theme:"Histoire",text:"Quelle est la date de la Déclaration des droits de l'Homme et du Citoyen ?",opts:["1789","1793","1848","1905"],answer:0,expl:"La DDHC a été adoptée le 26 août 1789 par l'Assemblée nationale constituante, pendant la Révolution française.",src:"static"},
+  {theme:"Histoire",text:"Quand la Ve République a-t-elle été fondée ?",opts:["1944","1946","1958","1962"],answer:2,expl:"La Ve République a été instaurée en 1958 sous de Gaulle, avec une Constitution approuvée par référendum le 28 septembre 1958.",src:"static"},
+  {theme:"Histoire",text:"Quel événement est commémoré le 14 juillet en France ?",opts:["La fin de la Seconde Guerre mondiale","La naissance de Napoléon","La prise de la Bastille en 1789","La signature de la Constitution"],answer:2,expl:"Le 14 juillet, fête nationale, commémore la prise de la Bastille le 14 juillet 1789, symbole du début de la Révolution française.",src:"static"},
+  {theme:"Histoire",text:"Quand les femmes ont-elles obtenu le droit de vote en France ?",opts:["1919","1936","1944","1958"],answer:2,expl:"Le droit de vote des femmes a été accordé par l'ordonnance du 21 avril 1944, et les femmes ont voté pour la première fois aux municipales de 1945.",src:"static"},
+  {theme:"Géographie",text:"Combien de régions métropolitaines la France compte-t-elle depuis 2016 ?",opts:["13","18","22","26"],answer:0,expl:"Depuis la réforme territoriale de 2016, la France métropolitaine est divisée en 13 régions (contre 22 auparavant).",src:"static"},
+  {theme:"Géographie",text:"Quelle est la capitale de la France ?",opts:["Lyon","Marseille","Paris","Bordeaux"],answer:2,expl:"Paris est la capitale de la France, siège des pouvoirs exécutif, législatif et judiciaire. Sa population intra-muros est d'environ 2,2 millions.",src:"static"},
+  {theme:"Droits & devoirs",text:"À quel âge le droit de vote est-il accordé en France ?",opts:["16 ans","18 ans","21 ans","25 ans"],answer:1,expl:"En France, le droit de vote est accordé à 18 ans. Il s'exerce au suffrage universel direct pour les élections présidentielles, législatives et autres.",src:"static"},
+  {theme:"Droits & devoirs",text:"Jusqu'à quel âge la scolarité est-elle obligatoire en France ?",opts:["14 ans","16 ans","18 ans","21 ans"],answer:2,expl:"Depuis la loi du 26 juillet 2019, l'instruction est obligatoire de 3 à 18 ans pour tous les enfants résidant en France.",src:"static"},
+  {theme:"Droits & devoirs",text:"Quel document atteste de la nationalité française ?",opts:["Le passeport uniquement","La carte d'identité uniquement","Le passeport ou la carte nationale d'identité","Le titre de séjour"],answer:2,expl:"La nationalité française est attestée par la carte nationale d'identité (CNI) ou le passeport français.",src:"static"},
+  {theme:"Institutions",text:"Quel est le mandat du Président de la République française ?",opts:["4 ans","5 ans","6 ans","7 ans"],answer:1,expl:"Depuis la révision constitutionnelle de 2000, le mandat présidentiel est de 5 ans (quinquennat), renouvelable une seule fois.",src:"static"},
+  {theme:"Valeurs républicaines",text:"Quelle est la forme de l'État français selon la Constitution ?",opts:["Monarchie constitutionnelle","République fédérale","République indivisible, laïque, démocratique et sociale","Confédération d'États"],answer:2,expl:"L'article 1er de la Constitution définit la France comme une 'République indivisible, laïque, démocratique et sociale'.",src:"static"},
+  {theme:"Histoire",text:"Qui a fondé la Ve République ?",opts:["François Mitterrand","Charles de Gaulle","Georges Pompidou","Valéry Giscard d'Estaing"],answer:1,expl:"Le général Charles de Gaulle a fondé la Ve République en 1958 et en a été le premier Président de 1959 à 1969.",src:"static"},
+];
+
+let questions = [];
+let currentQ = 0;
+let answers = [];
+let timerInterval = null;
+let timeLeft = 900;
+let startTime = null;
+
+function goHome() {
+  clearInterval(timerInterval);
+  showScreen('screen-home');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+async function startExam() {
+  showScreen('screen-loading');
+  questions = shuffle([...STATIC_QUESTIONS]).slice(0, 12);
+  try {
+    const aiQs = await generateAIQuestions(8);
+    questions = shuffle([...questions, ...aiQs]);
+  } catch(e) {
+    console.warn('IA indisponible, utilisation banque statique uniquement');
+    questions = shuffle([...STATIC_QUESTIONS]).slice(0, 20);
+  }
+  while(questions.length < 20) {
+    const extra = shuffle([...STATIC_QUESTIONS]).find(q => !questions.includes(q));
+    if(extra) questions.push(extra); else break;
+  }
+  answers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  timeLeft = 900;
+  startTime = Date.now();
+  buildProgressBar();
+  renderQuestion();
+  showScreen('screen-exam');
+  startTimer();
+}
+
+async function generateAIQuestions(count) {
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": ANTHROPIC_API_KEY,
+      "anthropic-version": "2023-06-01"
+    },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 1000,
+      messages: [{
+        role: "user",
+        content: `Génère exactement ${count} questions QCM variées pour un examen civique de naturalisation française (OFII). Thèmes : institutions, valeurs républicaines, histoire, géographie, droits et devoirs. Niveau intermédiaire, questions différentes des plus basiques. Réponds UNIQUEMENT en JSON valide, sans markdown ni backticks :
+[{"theme":"...","text":"...","opts":["A","B","C","D"],"answer":0,"expl":"explication courte","src":"ia"}]
+answer = index 0-3 de la bonne réponse.`
+      }]
+    })
+  });
+  const data = await response.json();
+  const raw = data.content.map(b => b.text || '').join('');
+  return JSON.parse(raw.replace(/```json|```/g,'').trim());
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+    const s = (timeLeft%60).toString().padStart(2,'0');
+    document.getElementById('timer').textContent = `${m}:${s}`;
+    if(timeLeft <= 0) { clearInterval(timerInterval); showResults(); }
+  }, 1000);
+}
+
+function buildProgressBar() {
+  const bar = document.getElementById('progress-bar');
+  bar.innerHTML = '';
+  questions.forEach((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'prog-seg';
+    seg.id = `seg-${i}`;
+    bar.appendChild(seg);
+  });
+}
+
+function updateProgressBar() {
+  questions.forEach((q, i) => {
+    const seg = document.getElementById(`seg-${i}`);
+    if(!seg) return;
+    if(answers[i] === null) seg.style.background = i === currentQ ? '#2455a4' : 'var(--gray-border)';
+    else if(answers[i] === q.answer) seg.style.background = 'var(--green)';
+    else seg.style.background = 'var(--red)';
+  });
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-badge').textContent = `${currentQ+1} / ${questions.length}`;
+  document.getElementById('q-theme').textContent = `Thème : ${q.theme}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const srcEl = document.getElementById('q-source');
+  if(q.src === 'ia') {
+    srcEl.textContent = '✦ Question générée par IA';
+    srcEl.className = 'q-source-badge ia';
+  } else {
+    srcEl.textContent = '✓ Banque officielle';
+    srcEl.className = 'q-source-badge static';
+  }
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = `<div class="radio" id="radio-${idx}"></div><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(idx);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('explanation').style.display = 'none';
+  const btnNext = document.getElementById('btn-next');
+  btnNext.textContent = currentQ === questions.length-1 ? 'Voir les résultats →' : 'Suivant →';
+
+  if(answers[currentQ] !== null) {
+    revealAnswer(answers[currentQ]);
+    btnNext.disabled = false;
+  } else {
+    btnNext.disabled = true;
+  }
+
+  document.getElementById('btn-prev').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  updateProgressBar();
+}
+
+function selectAnswer(idx) {
+  if(answers[currentQ] !== null) return;
+  answers[currentQ] = idx;
+  revealAnswer(idx);
+  updateProgressBar();
+  document.getElementById('btn-next').disabled = false;
+}
+
+function revealAnswer(chosen) {
+  const q = questions[currentQ];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach((opt, idx) => {
+    opt.classList.add('locked');
+    const radio = opt.querySelector('.radio');
+    if(idx === q.answer) { opt.className = 'opt correct locked'; }
+    else if(idx === chosen && chosen !== q.answer) { opt.className = 'opt wrong locked'; }
+    else { opt.className = 'opt locked'; }
+  });
+  const expl = document.getElementById('explanation');
+  expl.textContent = q.expl;
+  expl.style.display = 'block';
+}
+
+function nextQ() {
+  if(currentQ === questions.length-1) { clearInterval(timerInterval); showResults(); return; }
+  currentQ++;
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevQ() {
+  if(currentQ > 0) { currentQ--; renderQuestion(); window.scrollTo({top:0, behavior:'smooth'}); }
+}
+
+function showResults() {
+  const correct = answers.filter((a,i) => a === questions[i].answer).length;
+  const total = questions.length;
+  const pct = Math.round(correct/total*100);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const em = Math.floor(elapsed/60).toString().padStart(2,'0');
+  const es = (elapsed%60).toString().padStart(2,'0');
+
+  const pctEl = document.getElementById('score-pct');
+  const verdEl = document.getElementById('score-verdict');
+  pctEl.textContent = `${pct} %`;
+  pctEl.className = `score-pct ${pct>=70?'pass':'fail'}`;
+  verdEl.textContent = pct>=70 ? 'Félicitations — Seuil atteint !' : 'Seuil non atteint — Continuez à vous entraîner';
+  verdEl.className = `score-verdict ${pct>=70?'pass':'fail'}`;
+
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-wrong').textContent = total - correct;
+  document.getElementById('r-time').textContent = `${em}:${es}`;
+
+  const list = document.getElementById('correction-list');
+  list.innerHTML = '';
+  questions.forEach((q,i) => {
+    const ok = answers[i] === q.answer;
+    const div = document.createElement('div');
+    div.className = `corr-item ${ok?'ok':'ko'}`;
+    let html = `<div class="corr-q">${i+1}. ${q.text}</div>`;
+    if(!ok) html += `<div class="corr-wrong">Votre réponse : ${answers[i]!==null?q.opts[answers[i]]:'Sans réponse'}</div>`;
+    html += `<div class="corr-right">Bonne réponse : ${q.opts[q.answer]}</div>`;
+    html += `<div class="corr-expl">${q.expl}</div>`;
+    div.innerHTML = html;
+    list.appendChild(div);
+  });
+
+  showScreen('screen-results');
+}
+</script>
+</body>
+</html>
